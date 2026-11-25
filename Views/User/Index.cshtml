@@ -1,0 +1,77 @@
+﻿@model IEnumerable<TaskManagementSystem.DTOs.Users.UserDto>
+
+<h2>User Management</h2>
+
+<a asp-action="Create" class="btn btn-primary mb-3">
+    Add User
+</a>
+
+<form asp-action="Index" method="get" class="mb-3">
+    <input type="text"
+           name="searchTerm"
+           value="@ViewBag.SearchTerm"
+           placeholder="Search by name or email"
+           class="form-control" />
+
+    <button type="submit" class="btn btn-secondary mt-2">
+        Search
+    </button>
+
+    <a asp-action="Index" class="btn btn-light mt-2">
+        Clear
+    </a>
+</form>
+
+@if (TempData["Success"] != null)
+{
+    <div class="alert alert-success">
+        @TempData["Success"]
+    </div>
+}
+
+@if (TempData["Error"] != null)
+{
+    <div class="alert alert-danger">
+        @TempData["Error"]
+    </div>
+}
+
+<table class="table table-bordered">
+    <thead>
+        <tr>
+            <th>Full Name</th>
+            <th>Email</th>
+            <th>Date Of Joining</th>
+            <th>Active Status</th>
+            <th>Address</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        @foreach (var user in Model)
+        {
+            <tr>
+                <td>@user.FullName</td>
+                <td>@user.Email</td>
+                <td>@user.DateOfJoining.ToString("dd-MMM-yyyy")</td>
+                <td>@(user.ActiveStatus ? "Active" : "Inactive")</td>
+                <td>@(user.Address ?? "N/A")</td>
+
+                <td>
+                    <a asp-action="Edit"
+                       asp-route-id="@user.EmployeeId"
+                       class="btn btn-sm btn-warning">
+                        Edit
+                    </a>
+
+                    <a asp-action="Delete"
+                       asp-route-id="@user.EmployeeId"
+                       class="btn btn-sm btn-danger">
+                        Delete
+                    </a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
